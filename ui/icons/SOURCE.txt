@@ -1,0 +1,3 @@
+Phosphor Icons regular SVGs, unmodified, MIT license.
+https://github.com/phosphor-icons/core/tree/main/assets/regular
+Retrieved 2026-09-26 via the GitHub contents API.

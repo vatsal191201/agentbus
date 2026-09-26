@@ -1,0 +1,4 @@
+Geist and Geist Mono variable WOFF2, unmodified.
+https://github.com/vercel/geist-font/releases/tag/v1.7.2
+Downloaded from the official geist-font-v1.7.2.zip release asset.
+License: SIL Open Font License 1.1, see OFL.txt.

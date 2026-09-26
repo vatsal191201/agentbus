@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+agentbus_root="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd)"
+exec "$agentbus_root/.venv/bin/python" "$agentbus_root/agentbus.py" "$@"

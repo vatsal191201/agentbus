@@ -1,0 +1,32 @@
+{
+  "date": "2026-09-26",
+  "environment": "Existing Chrome CDP profile on the shared VPS; extensions enabled; provided throttling",
+  "scores": {
+    "performance": 0.77,
+    "accessibility": 1,
+    "best-practices": 1
+  },
+  "metrics": {
+    "first-contentful-paint": {
+      "value": 544.927,
+      "display": "0.5\u00a0s"
+    },
+    "largest-contentful-paint": {
+      "value": 544.927,
+      "display": "0.5\u00a0s"
+    },
+    "total-blocking-time": {
+      "value": 558.0469999999999,
+      "display": "560\u00a0ms"
+    },
+    "cumulative-layout-shift": {
+      "value": 0.004483020722046801,
+      "display": "0.004"
+    }
+  },
+  "limitations": [
+    "Shared browser profile extensions appear in audit work; performance is not an isolated benchmark.",
+    "No real-user INP measured.",
+    "Raw browser audit retained only in scratch; public report excludes unrelated browser data."
+  ]
+}

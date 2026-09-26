@@ -1,0 +1,21 @@
+# Copy to ~/.config/agentbus/orgmap.yaml. This file contains fictional projects.
+global_rules:
+  - Never send outbound communication without approval for that specific message.
+  - Delegates must never edit Paperclip data.
+projects:
+  - name: lantern
+    path: ~/projects/lantern
+    remote: https://github.com/example/lantern
+    stack: Python, SQLite, server-rendered HTML
+    test_command: python -m pytest -q
+    owner_notes: Mira maintains the service. Tests are offline.
+    do_not_touch:
+      - .env and production data
+  - name: field-notes
+    path: ~/notes
+    remote: unknown
+    stack: Markdown
+    test_command: unknown
+    owner_notes: Personal research notebook.
+    do_not_touch:
+      - private/

@@ -1,0 +1,14 @@
+jobs/
+worktrees/
+board.jsonl
+.venv/
+__pycache__/
+fanouts/
+.state.lock
+.pytest_cache/
+*.pyc
+.atomic-*
+.index-*
+PERSONAL.md
+orgmap.yaml
+*.log
