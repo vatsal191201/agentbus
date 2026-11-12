@@ -9,7 +9,7 @@ framework, build step, hosted service, or new model subscription.
 
 ![agentbus demo: one bug, two harnesses, keep the better fix](docs/demo.gif)
 
-[Full video (23 s, 1080p, with sound)](docs/demo.mp4). It shows one real, low-effort run: the same bug fanned out to Codex and Claude Code, both fixes passing the test, a handoff, and `pick` making a branch without touching the checkout.
+[Full video (23.5 s, 1080p, with sound)](docs/demo.mp4). It shows one real, low-effort run: the same bug fanned out to Codex and Claude Code, both fixes passing the test, a handoff, and `pick` making a branch without touching the checkout.
 
 ![The real agentbus cockpit, populated with fictional demo jobs](docs/cockpit-desktop.png)
 
