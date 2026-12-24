@@ -105,11 +105,14 @@ bin/agentbus route "Quick explanation of this function"
 bin/agentbus serve
 ```
 
-`run` returns immediately; `--wait 50` optionally waits up to 55 seconds. Jobs
-survive CLI and MCP disconnection. Candidate numbers start at **1**. `fanout`
-defaults to write mode and requires a committed Git repository. `--read` still
-creates independent worktrees. A supplied test command is trusted shell code;
-only supply commands you are willing to run locally.
+`run` returns immediately by default. `--wait 50` requests a 50-second wait.
+The wait is capped at 55 seconds. Jobs survive CLI and MCP disconnection.
+
+Candidate numbers start at **1**. `fanout` defaults to write mode and requires
+a Git repository with a commit. Even with `--read`, each candidate gets its own
+worktree. A supplied `--test` command runs as trusted shell code there, and
+changes it makes can appear in the candidate diff. Only supply commands you
+are willing to run locally.
 
 `serve` prints one random bootstrap URL. Open it once; it redirects to `/` and
 uses an HttpOnly SameSite=Strict session cookie. Every request, including fonts,
@@ -191,7 +194,7 @@ have failing tests. Pick is permitted after reviewing a failed candidate too.
 Handoff is **a new harness session**, not a transfer of internal conversation state.
 Caps: original task 12,000 characters, prior answer 12,000, diff 24,000, touched
 files 8,000 and board notes 8,000. Complete saved records/diffs remain on disk.
-Read jobs and non-isolated/non-Git jobs do not have an isolated Git diff. Historical
+Standalone read jobs and writes that run in place have no isolated Git diff. Historical
 v0.1 jobs remain readable but lack the base snapshots needed for continuation;
 active legacy wrappers are counted toward caps and can be cancelled only when their unique output paths verify their process identity.
 
@@ -230,11 +233,15 @@ execution, pricing lookup or claimed model-quality benchmark is involved.
   and a read-only or workspace-write sandbox. Claude uses strict empty MCP config,
   no settings sources, no slash commands/Chrome integration, and an explicit tool
   allowlist. Claude write mode uses bypassPermissions and has **no OS sandbox**.
-- Every environment variable whose name looks like a credential (a `KEY`, `TOKEN`,
-  `SECRET`, `PASSWORD`, `PASSWD`, `PASSPHRASE`, `CREDENTIAL(S)` or `PAT` name part,
-  or one of those suffixes) is removed from delegates, supervisors and test commands.
-  CLIs use their on-disk subscription login. `AGENTBUS_PASS_ENV` is the explicit
-  escape hatch, for example for `CLAUDE_CODE_OAUTH_TOKEN` on a headless machine.
+- By default, agentbus filters environment variables by name before starting
+  supervisors, delegates and test commands. It removes names ending in `KEY`,
+  `TOKEN`, `SECRET`, `PASSWORD`, `PASSWD`, `CREDENTIAL` or `CREDENTIALS`. It also
+  removes names where any of those terms, `APIKEY`, `TOKENS`, `SECRETS`,
+  `PASSPHRASE` or `PAT` is a whole underscore-separated part. Matching ignores
+  case. Unset sensitive variables with other names before starting agentbus.
+  CLIs use their on-disk subscription login. `AGENTBUS_PASS_ENV` explicitly
+  passes listed names through the filter, for example `CLAUDE_CODE_OAUTH_TOKEN`
+  on a headless machine.
 - Recursion: delegates get no MCP servers, `AGENTBUS_DEPTH=1`, and every
   delegate/fanout/continue/pick/discard call also refuses when any ancestor process
   is an agentbus job supervisor, so clearing the variable is not enough. A write
